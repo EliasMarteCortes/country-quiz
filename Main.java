@@ -84,6 +84,19 @@ public class Main {
         return countries.get(index);
     }
 
+    public static boolean askYesNo(String question) {
+        while (true) {
+            System.out.print(question + " (y/n): ");
+            String answer = input.nextLine().toLowerCase();
+            if (answer.equals("y")) {
+                return true;
+            } else if (answer.equals("n")) {
+                return false;
+            }
+            System.out.println("Please type y or n.");
+        }
+    }
+
     public static void loadCountries() throws FileNotFoundException {
         Scanner file = new Scanner(new File("countries.csv"));
         file.nextLine();
