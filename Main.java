@@ -20,9 +20,12 @@ public class Main {
             if (choice.equals("1")) {
                 playClues();
             } 
-            else if (choice.equals("2") || choice.equals("3")) {
+            else if (choice.equals("2")) {
+                playComputerGuesses();
+            }
+            else if (choice.equals("3")) {
                 System.out.println("Coming soon!");
-            } 
+            }
             else if (choice.equals("4")) {
                 running = false;
                 System.out.println("Thanks for playing!");
@@ -68,6 +71,25 @@ public class Main {
         }
         System.out.println("Out of clues. It was " + secret.getName() + ".");
         return 0;
+    }
+
+    public static int playComputerGuesses() {
+        System.out.println("\n--- COMPUTER GUESSES ---");
+        System.out.println("Think of a country and answer my questions.");
+        int questions = 0;
+
+        String[] regions = {"Africa", "Americas", "Asia", "Europe", "Oceania"};
+        String yourRegion = "";
+        for (String region : regions) {
+            questions++;
+            if (askYesNo("Is it in " + region + "?")) {
+                yourRegion = region;
+                break;
+            }
+        }
+
+        System.out.println("Your country is in " + yourRegion + ".");
+        return questions;
     }
 
     public static Country findCountry(String name) {
