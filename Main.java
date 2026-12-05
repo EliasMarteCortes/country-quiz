@@ -104,8 +104,18 @@ public class Main {
             }
         }
 
-        System.out.println("Your country is in " + yourSubregion + ".");
-        return questions;
+        for (Country c : countries) {
+            if (c.getSubregion().equals(yourSubregion)) {
+                questions++;
+                if (askYesNo("Is it " + c.getName() + "?")) {
+                    System.out.println("I got it in " + questions + " questions! You get " + questions + " points.");
+                    return questions;
+                }
+            }
+        }
+
+        System.out.println("I give up! You win this one. +20 points.");
+        return 20;
     }
 
     public static Country findCountry(String name) {
