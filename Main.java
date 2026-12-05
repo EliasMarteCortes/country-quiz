@@ -88,7 +88,23 @@ public class Main {
             }
         }
 
-        System.out.println("Your country is in " + yourRegion + ".");
+        ArrayList<String> subregions = new ArrayList<>();
+        for (Country c : countries) {
+            if (c.getRegion().equals(yourRegion) && !subregions.contains(c.getSubregion())) {
+                subregions.add(c.getSubregion());
+            }
+        }
+
+        String yourSubregion = "";
+        for (String sub : subregions) {
+            questions++;
+            if (askYesNo("Is it in " + sub + "?")) {
+                yourSubregion = sub;
+                break;
+            }
+        }
+
+        System.out.println("Your country is in " + yourSubregion + ".");
         return questions;
     }
 
