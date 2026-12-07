@@ -118,6 +118,13 @@ public class Main {
         return 20;
     }
 
+    public static int distanceKm(Country a, Country b) {
+        double latDiff = a.getLatitude() - b.getLatitude();
+        double lonDiff = a.getLongitude() - b.getLongitude();
+        double degrees = Math.sqrt(latDiff * latDiff + lonDiff * lonDiff);
+        return (int) (degrees * 111);
+    }
+
     public static Country findCountry(String name) {
         for (Country c : countries) {
             if (c.getName().equalsIgnoreCase(name.trim())) {
