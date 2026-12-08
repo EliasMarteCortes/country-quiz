@@ -24,7 +24,7 @@ public class Main {
                 playComputerGuesses();
             }
             else if (choice.equals("3")) {
-                System.out.println("Coming soon!");
+                playCountryHunt();
             }
             else if (choice.equals("4")) {
                 running = false;
@@ -116,6 +116,33 @@ public class Main {
 
         System.out.println("I give up! You win this one. +20 points.");
         return 20;
+    }
+
+    public static int playCountryHunt() {
+        Country secret = randomCountry();
+        System.out.println("\n--- COUNTRY HUNT ---");
+        System.out.println("Guess the mystery country in 6 tries.");
+
+        int tries = 0;
+        while (tries < 6) {
+            System.out.print("Guess " + (tries + 1) + ": ");
+            Country guess = findCountry(input.nextLine());
+
+            if (guess == null) {
+                System.out.println("That country isn't on the list. Try again.");
+            } 
+            else if (guess == secret) {
+                int points = 6 - tries;
+                System.out.println("Correct! +" + points + " points.");
+                return points;
+            } 
+            else {
+                tries++;
+                System.out.println("Nope!");
+            }
+        }
+        System.out.println("Out of tries. It was " + secret.getName() + ".");
+        return 0;
     }
 
     public static int distanceKm(Country a, Country b) {
