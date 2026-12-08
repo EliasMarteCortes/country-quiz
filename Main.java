@@ -29,7 +29,7 @@ public class Main {
             }
             else if (choice.equals("4")) {
                 running = false;
-                System.out.println("Thanks for playing!");
+                System.out.println("Final score: " + totalScore + ". Thanks for playing!");
             } 
             else {
                 System.out.println("Please enter 1, 2, 3, or 4.");
@@ -39,7 +39,7 @@ public class Main {
 
     public static void printMenu() {
         System.out.println();
-        System.out.println("===== COUNTRY QUIZ =====");
+        System.out.println("===== COUNTRY QUIZ ===== Score: " + totalScore);
         System.out.println("1. Guess from clues");
         System.out.println("2. Computer guesses your country");
         System.out.println("3. Country Hunt");
