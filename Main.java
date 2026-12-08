@@ -19,13 +19,13 @@ public class Main {
             String choice = input.nextLine();
 
             if (choice.equals("1")) {
-                playClues();
+                totalScore += playClues();
             } 
             else if (choice.equals("2")) {
-                playComputerGuesses();
+                totalScore += playComputerGuesses();
             }
             else if (choice.equals("3")) {
-                playCountryHunt();
+                totalScore += playCountryHunt();
             }
             else if (choice.equals("4")) {
                 running = false;
