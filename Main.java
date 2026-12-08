@@ -8,6 +8,7 @@ public class Main {
     static ArrayList<Country> countries = new ArrayList<>();
     static Scanner input = new Scanner(System.in);
     static Random random = new Random();
+    static int totalScore = 0;
 
     public static void main(String[] args) throws FileNotFoundException {
         loadCountries();
