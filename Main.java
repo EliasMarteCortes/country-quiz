@@ -125,6 +125,16 @@ public class Main {
         return (int) (degrees * 111);
     }
 
+    public static String direction(Country from, Country to) {
+        String result = "";
+        if (to.getLatitude() > from.getLatitude() + 5) {
+            result = "north";
+        } else if (to.getLatitude() < from.getLatitude() - 5) {
+            result = "south";
+        }
+        return result;
+    }
+
     public static Country findCountry(String name) {
         for (Country c : countries) {
             if (c.getName().equalsIgnoreCase(name.trim())) {
