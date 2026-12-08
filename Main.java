@@ -129,8 +129,18 @@ public class Main {
         String result = "";
         if (to.getLatitude() > from.getLatitude() + 5) {
             result = "north";
-        } else if (to.getLatitude() < from.getLatitude() - 5) {
+        } 
+        else if (to.getLatitude() < from.getLatitude() - 5) {
             result = "south";
+        }
+        if (to.getLongitude() > from.getLongitude() + 5) {
+            result = result + "east";
+        } 
+        else if (to.getLongitude() < from.getLongitude() - 5) {
+            result = result + "west";
+        }
+        if (result.equals("")) {
+            result = "close by";
         }
         return result;
     }
