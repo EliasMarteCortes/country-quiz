@@ -138,7 +138,7 @@ public class Main {
             } 
             else {
                 tries++;
-                System.out.println("Nope!");
+                System.out.println(guess.getName() + " is about " + distanceKm(guess, secret) + " km away. Go " + direction(guess, secret) + ".");
             }
         }
         System.out.println("Out of tries. It was " + secret.getName() + ".");
