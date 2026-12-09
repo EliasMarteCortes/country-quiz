@@ -3,6 +3,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Random;
+import java.util.Collections;
 
 public class Main {
     static ArrayList<Country> countries = new ArrayList<>();
@@ -80,7 +81,16 @@ public class Main {
         int maxQuestions = 10;
         System.out.println("Think of a country. I have " + maxQuestions + " questions to guess it!");
 
-        String[] regions = {"Africa", "Americas", "Asia", "Europe", "Oceania"};
+        ArrayList<Country> shuffled = new ArrayList<>(countries);
+        Collections.shuffle(shuffled);
+
+        ArrayList<String> regions = new ArrayList<>();
+        for (Country c : shuffled) {
+            if (!regions.contains(c.getRegion())) {
+                regions.add(c.getRegion());
+            }
+        }
+
         String yourRegion = "";
         for (String region : regions) {
             questions++;
@@ -91,7 +101,7 @@ public class Main {
         }
 
         ArrayList<String> subregions = new ArrayList<>();
-        for (Country c : countries) {
+        for (Country c : shuffled) {
             if (c.getRegion().equals(yourRegion) && !subregions.contains(c.getSubregion())) {
                 subregions.add(c.getSubregion());
             }
@@ -106,7 +116,7 @@ public class Main {
             }
         }
 
-        for (Country c : countries) {
+        for (Country c : shuffled) {
             if (c.getSubregion().equals(yourSubregion)) {
                 if (questions >= maxQuestions) {
                     break;
