@@ -76,8 +76,9 @@ public class Main {
 
     public static int playComputerGuesses() {
         System.out.println("\n--- COMPUTER GUESSES ---");
-        System.out.println("Think of a country and answer my questions.");
         int questions = 0;
+        int maxQuestions = 10;
+        System.out.println("Think of a country. I have " + maxQuestions + " questions to guess it!");
 
         String[] regions = {"Africa", "Americas", "Asia", "Europe", "Oceania"};
         String yourRegion = "";
@@ -107,6 +108,9 @@ public class Main {
 
         for (Country c : countries) {
             if (c.getSubregion().equals(yourSubregion)) {
+                if (questions >= maxQuestions) {
+                    break;
+                }
                 questions++;
                 if (askYesNo("Is it " + c.getName() + "?")) {
                     System.out.println("I got it in " + questions + " questions! You get " + questions + " points.");
@@ -115,7 +119,7 @@ public class Main {
             }
         }
 
-        System.out.println("I give up! You win this one. +20 points.");
+        System.out.println("I'm out of questions! You win. +20 points.");
         return 20;
     }
 
